@@ -63,15 +63,45 @@ mature source and keeps the pieces that fit:
 - **The test pyramid** (Mike Cohn) and the **testing-trophy** refinements. The
   guidance that a suite should be mostly fast, isolated unit tests, with fewer
   integration tests and fewer still end-to-end tests. Square's suite
-  categories and slow-test segregation (§12) encode this.
+  categories and slow-test segregation (§13) encode this.
 - **Property-based testing** (QuickCheck; Claessen & Hughes). The idea that a
   test may assert a *property* over generated inputs rather than a single
-  example. Square treats this as a first-class but optional extension (§17),
+  example. Square treats this as a first-class but optional extension (§18),
   not part of the mandatory core.
 - **Test isolation and the "clean slate"** (the xUnit fixture discipline,
   sharpened by hermetic-test practice). Every test must run against a fresh,
   known state and leave no residue. Square makes this non-negotiable and gives
   it a canonical form (§7).
+- **Design by Contract** (Bertrand Meyer, Eiffel). The discipline of stating a
+  routine's obligations as preconditions, postconditions, and invariants.
+  Square's rule that every test opens with a docstring stating the *invariant*
+  it proves is DbC's vocabulary applied to tests, and CLOS method combination
+  (`:before`/`:after`/`:around`) is a natural surface on which such contracts
+  are asserted (§8, §10).
+- **xUnit Test Patterns** (Gerard Meszaros). The catalogue that names most of
+  what Square prescribes: the **Four-Phase Test** (Setup / Exercise / Verify /
+  Teardown — the fuller form of AAA, whose teardown is Square's
+  `unwind-protect` cleanup), **Test Data Builder** and **Object Mother** (the
+  `make-test-*` factories), **Fresh Fixture** (the `with-clean-*` macros), and
+  the **test smells** — "Erratic Test" and "Interacting Tests" are precisely
+  the order-dependence Square forbids (§7, §14).
+- **FIRST** (Robert C. Martin). The mnemonic that good unit tests are **F**ast,
+  **I**solated, **R**epeatable, **S**elf-validating, and **T**imely. It is the
+  compact creed behind Square's isolation ethos (§7).
+- **Behavior-Driven Development and Specification by Example** (Dan North;
+  Gojko Adzic). Tests written as executable specifications and kept as *living
+  documentation*. This is the methodological parent of Square's
+  docstring-as-spec and of its seam with Compass, where those docstrings become
+  the raw material for a `Spec` (§8, §17).
+- **Test sizes** (the small / medium / large taxonomy of *Software Engineering
+  at Google*). A size classification by the resources a test may touch —
+  process, machine, network — that maps directly onto Square's testing ladder
+  and its hermeticity discipline (§13).
+- **Classicist ("Detroit") testing and the test-double taxonomy**
+  (Meszaros/Fowler: dummy, stub, spy, mock, fake). Square is deliberately
+  classicist: it exercises real, in-image collaborators and, where a boundary
+  must be stood in for, prefers **fakes** (an in-memory store, a cooperative
+  executor) over mocks with recorded expectations (§7, §13).
 
 The result is a **regimen** — a repeatable way to lay out, write, and run a
 suite — married to an **ethos**: tests are executable specifications, they run
@@ -100,31 +130,31 @@ than to absorb the concern into Square.
   `trivial-benchmark`); a benchmark may live beside a suite but is not a Square
   test.
 - **Fuzzing and generative-input infrastructure.** The *use* of property-based
-  generators inside a `def-test` is sanctioned as an extension (§17), but
+  generators inside a `def-test` is sanctioned as an extension (§18), but
   building or operating a fuzzing campaign is out of scope.
 - **Coverage measurement and enforcement.** Line/branch coverage (e.g.
   `sb-cover`) is a valuable *input* to the review of a suite's completeness,
-  but Square defines no coverage gate in its core; §17 sketches how one may be
+  but Square defines no coverage gate in its core; §18 sketches how one may be
   added.
 - **Continuous-integration configuration.** Square specifies the ASDF
-  `test-op` contract (§10) that a CI job invokes; the CI system itself
+  `test-op` contract (§11) that a CI job invokes; the CI system itself
   (workflow files, runners, matrices) is outside the standard.
 - **End-to-end and UI-driving tests.** Tests that require a running display, a
   live network peer, or a full deployed system are heavier artifacts with
-  their own lifecycles. Square's `loopback`/smoke categories (§12) admit a
+  their own lifecycles. Square's `loopback`/smoke categories (§13) admit a
   *thin* slice of integration; anything requiring external orchestration is
   ceded to purpose-built rigs (as in `lexter/test`'s screenshot rig).
 - **Assertion frameworks other than the mandated stack.** Square mandates
   FiveAM + cl-hamcrest (§3). Homegrown assertion macros and alternative
   frameworks (Prove, Parachute, rove, `1am`, `sb-rt`) are explicitly
-  *non-conforming* under this standard; §13 records the one homegrown pattern
+  *non-conforming* under this standard; §14 records the one homegrown pattern
   observed in the source corpora and its resolution.
 
 A note on honesty about value: Square delivers, in its **near term**, a
 *uniform, isolated, readable* test suite across a federation of projects — a
 real but bounded benefit over ad-hoc conventions. Its aspirational payoffs —
-docstring-to-`Spec` derivation (§16), coverage gating and property-based
-profiles (§17) — are gated on tooling and should be read as a roadmap, not a
+docstring-to-`Spec` derivation (§17), coverage gating and property-based
+profiles (§18) — are gated on tooling and should be read as a roadmap, not a
 present capability.
 
 
@@ -139,7 +169,7 @@ project in the federation.
 FiveAM provides the skeleton: `def-suite`/`in-suite` for the suite hierarchy
 (§6), `def-test` for individual tests (§8), the scalar assertion operators
 below, and `run`/`run!`/`explain!`/`results-status` for execution and
-reporting (§10).
+reporting (§11).
 
 The mandated FiveAM operators, and when each applies:
 
@@ -191,11 +221,11 @@ A conforming project keeps its tests in a single directory — `test/` or
 
 ```
 <project>/
-  <project>.asd            # main system; links to the test system (§10)
+  <project>.asd            # main system; links to the test system (§11)
   <project>-tests.asd      # or the test system defined as a secondary system
   test/
     package.lisp           # the <project>-tests package (§5)
-    helpers.lisp           # suite hierarchy, runners, fixtures (§6, §7, §10)
+    helpers.lisp           # suite hierarchy, runners, fixtures (§6, §7, §11)
     test-<subsystem>.lisp  # one file per subsystem under test (§8)
     test-<subsystem>.lisp
     …
@@ -213,7 +243,7 @@ A conforming project keeps its tests in a single directory — `test/` or
 The test directory is **flat**: files are distinguished by the `test-` prefix
 and their subsystem name, not by subdirectories. The load order is made
 explicit and deterministic through `:serial t` in the ASDF component list
-(§10), not left to filesystem ordering.
+(§11), not left to filesystem ordering.
 
 
 ## 5. The Test Package
@@ -234,7 +264,7 @@ Every project's tests live in a dedicated package named `<project>-tests`
   #:hamcrest/fiveam #:assert-that` and `:import-from #:hamcrest/matchers …`.
 - **Shadows** any symbol that conflicts with the system under test, via
   `:shadow`, with a comment naming the conflict.
-- **Exports exactly two symbols**: `run-all-tests` and `run-suite` (§10).
+- **Exports exactly two symbols**: `run-all-tests` and `run-suite` (§11).
 
 The canonical form (see `templates/package.lisp`):
 
@@ -291,7 +321,7 @@ Each `test-<subsystem>.lisp` file selects its suite with `(in-suite
 Tests that are unavoidably slow (multi-second waits, subprocess spawning,
 large data) belong in a dedicated `<subsystem>-slow` suite so they can be
 excluded from the fast development loop. The runner exposes this through a
-`:skip-slow` keyword (§10). Segregating slow tests keeps the default,
+`:skip-slow` keyword (§11). Segregating slow tests keeps the default,
 run-constantly suite fast, honoring the test pyramid (§1).
 
 
@@ -300,8 +330,17 @@ run-constantly suite fast, honoring the test pyramid (§1).
 **Isolation is the non-negotiable heart of Square.** Every test MUST run
 against a fresh, known state and leave no residue that could affect another
 test. A suite whose outcome depends on test order is defective regardless of
-whether it currently passes. Square provides three fixture forms, all defined
-in `helpers.lisp`.
+whether it currently passes. This is the **I** of FIRST (§1): a test that is
+not isolated is not repeatable, and a suite of such tests is an "Erratic Test"
+in Meszaros' sense (§14). Square provides three fixture forms, all defined in
+`helpers.lisp`.
+
+Where a test must stand in for a boundary it does not own, Square is
+**classicist** (§1): it prefers a **fake** — a working in-image substitute such
+as a memory-backed store or a cooperative executor — over a mock with recorded
+call expectations. A fake keeps the test asserting on *observable behavior*
+rather than on interactions, which survives refactoring; the factories and
+fixtures below are how fakes are constructed and reset.
 
 ### `with-clean-*` state macros
 
@@ -404,7 +443,7 @@ maintainer what the tests may safely assume.
 Every test is a `def-test` whose **first line is a docstring stating the
 invariant it proves**, in prose, as a specification. The docstring is not
 optional: it is the executable specification's human face and the seed of the
-Compass `Spec`/`Ref` that may later be derived (§16). The body then follows
+Compass `Spec`/`Ref` that may later be derived (§17). The body then follows
 Arrange–Act–Assert (§1):
 
 ```lisp
@@ -473,7 +512,92 @@ Guidance:
   timestamps) unless they are the behavior under test.
 
 
-## 10. Runners and the ASDF Contract
+## 10. Testing the Lisp-Specific Surface
+
+Sections 3–9 apply to any test suite. This section covers the constructs that
+are distinctly Common Lisp's — macros, the condition system, CLOS and the MOP,
+the reader/printer, and packages — and the idioms Square prescribes for each.
+These are where Square is *Common Lisp's* testing standard, not a generic one
+translated into parentheses.
+
+### Macros and compile-time behavior
+
+A macro has two testable surfaces: the code it *expands into* and the runtime
+behavior of that code.
+
+- **Prefer behavior over expansion.** Where a macro's contract is what its
+  expansion *does*, test the observable runtime effect, not the expansion text.
+  Expansion tests are brittle — they fail on cosmetic changes that preserve
+  meaning.
+- **Assert on expansion only when the expansion is the contract.** When shape
+  matters (a macro that must expand to a `let` binding a given variable, or must
+  not double-evaluate an argument), assert on `(macroexpand-1 '(the-macro …))`
+  with an `equal`/tree match, not a verbatim string compare.
+- **Test expansion-time errors** with `signals` around a `macroexpand-1` (or a
+  `compile` of an offending form): a macro that must reject misuse should be
+  proven to do so at expansion time.
+- **Guard against capture.** For a macro that introduces bindings, add a test
+  that a user form referring to a same-named variable is not captured.
+
+### Conditions and restarts
+
+`signals` (§9) proves the *signaling* contract. The condition system offers
+more surface than exceptions do, and Square tests it:
+
+- **Condition contents** — assert the signaled condition's slots and report
+  with `assert-that … (has-slots …)` and `(is (search "…" (princ-to-string
+  c)))` (§9), not just its type.
+- **Restart availability** — bind a handler, enter the signaling form, and
+  assert with `compute-restarts` / `find-restart` that the expected restarts
+  are established within the dynamic extent.
+- **Restart selection** — drive the full path with `handler-bind` +
+  `invoke-restart` (or `handler-case`) and assert on the recovered result, so
+  the *interaction* of signal, handler, and restart is proven, not just the
+  signal.
+- Where restart testing recurs, provide a `with-…` helper in `helpers.lisp`
+  (§7) that installs a handler collecting the restarts it sees.
+
+### CLOS and the MOP
+
+Object-oriented Lisp code has dispatch and combination behavior that ordinary
+value assertions miss:
+
+- **Dispatch** — assert that the correct method runs for a given combination of
+  argument classes (a discriminator that records which method fired, then an
+  `is`/`assert-that` on the record).
+- **Method combination** — assert the ordering of `:before`, `:after`, and
+  `:around` methods (or a custom combination) by having each append a marker to
+  a list and asserting the collected order with `contains` (§9).
+- **The MOP** — for metaclasses and slot annotations, assert on the computed
+  slot definitions, allocation, and any custom metaobject behavior, using
+  `has-slots`/`has-accessors` for instance state.
+
+### Reader, printer, and round-trips
+
+For any datatype with a custom `print-object` or reader syntax, assert the
+**round-trip invariant**: `(read-from-string (prin1-to-string x))` reproduces
+`x` under the type's own equality. Round-trip tests catch a large class of
+serialization defects with one assertion and read as a clean specification of
+the print/read contract.
+
+### Symbols and packages
+
+The package-lock hazard that §5 guards against is itself testable: assert that
+the intended symbols are exported, that shadowing is in place, and that no
+unintended internal symbol leaks into the package's external interface.
+
+### Executable examples (mgl-pax transcripts)
+
+Where an example is worth reading *as documentation*, mgl-pax lets a REPL
+**transcript** be embedded in a docstring and verified — Common Lisp's answer
+to Python's doctest. Such a transcript is simultaneously a test and a
+documentation example, and is therefore the tightest realization of the
+Compass seam (§17): the same artifact proves the code true and shows a reader
+how it is used. Transcripts complement, and do not replace, the `def-test`
+suite; reserve them for exemplary usage, not exhaustive coverage.
+
+
+## 11. Runners and the ASDF Contract
 
 ### Runner functions
 
@@ -536,7 +660,7 @@ This is the single seam a CI job or a developer at the REPL uses:
 :<subsystem>)` for one part.
 
 
-## 11. Naming Conventions
+## 12. Naming Conventions
 
 | Thing | Convention | Example |
 |---|---|---|
@@ -553,7 +677,7 @@ This is the single seam a CI job or a developer at the REPL uses:
 | Runner exports | `run-all-tests`, `run-suite` | — |
 
 
-## 12. Test Categories and the Testing Ladder
+## 13. Test Categories and the Testing Ladder
 
 Square recognizes a small ladder of test kinds, mirroring the test pyramid
 (§1). A project's suite should be weighted toward the base.
@@ -570,36 +694,42 @@ Square recognizes a small ladder of test kinds, mirroring the test pyramid
   (a UDP datagram sent to an ephemeral loopback port and read back). Admitted,
   but bounded; anything needing external orchestration is out of scope (§2).
 - **Slow** — any of the above whose runtime forces it out of the fast loop.
-  Placed in a `*-slow` suite and excluded by `:skip-slow` (§6, §10).
+  Placed in a `*-slow` suite and excluded by `:skip-slow` (§6, §11).
 
 Every test declares its nature implicitly through its file's purity preamble
 (§8) and its suite membership (§6). A test that needs a resource it does not
 declare is defective.
 
 
-## 13. Inconsistency-Resolution Reference
+## 14. Inconsistency-Resolution Reference
 
 This table records the concrete inconsistencies observed across the existing
 corpora (classic, origin, lightdrive, lexter) and the resolution each receives
-above. It is the rationale companion to the rules in §§3–12.
+above. It is the rationale companion to the rules in §§3–13.
 
 | # | Area | Observed variants | Resolution |
 |---|---|---|---|
 | 1 | Assertion library | FiveAM + cl-hamcrest (classic, origin, lightdrive, lexter origin-impulse); homegrown `check` macro with manual counters (lexter mouse-tests) | Mandate FiveAM + cl-hamcrest; homegrown macros non-conforming — migrate (§3) |
 | 2 | FiveAM import style | `:import-from #:fiveam` explicit (classic, lightdrive) vs `(:use #:fiveam)` (origin) | Explicit `:import-from` recommended and used in templates; `:use` tolerated absent conflicts (§5) |
 | 3 | Test directory name | `test/` (classic, lightdrive) vs `tests/` (origin, lexter) | Either allowed; be consistent per project (§4) |
-| 4 | Test system form | sibling `<project>-tests` (origin) vs secondary `<project>/test` (lightdrive) | Either allowed; be consistent per project (§10) |
-| 5 | Runner reporting | `run` + `explain!` + `results-status` (classic, lightdrive) vs `run!` directly (origin) | Canonical `run → explain! → results-status`; returns a boolean (§10) |
+| 4 | Test system form | sibling `<project>-tests` (origin) vs secondary `<project>/test` (lightdrive) | Either allowed; be consistent per project (§11) |
+| 5 | Runner reporting | `run` + `explain!` + `results-status` (classic, lightdrive) vs `run!` directly (origin) | Canonical `run → explain! → results-status`; returns a boolean (§11) |
 | 6 | Suite descriptions | Always present (classic, lightdrive, origin) | Required on every suite (§6) |
-| 7 | Slow-test handling | `:skip-slow` + `*-slow` suite (origin) vs none | Standardized: `*-slow` suites + `:skip-slow` (§6, §12) |
+| 7 | Slow-test handling | `:skip-slow` + `*-slow` suite (origin) vs none | Standardized: `*-slow` suites + `:skip-slow` (§6, §13) |
 | 8 | Test docstrings | Rich docstrings (lightdrive, origin) vs terse/none (some) | Docstring-as-spec required on every `def-test` (§8) |
 | 9 | Test-body helpers | File-local `defun`s (lightdrive) vs shared `helpers.lisp` (all) | File-local for one-file use; `helpers.lisp` for shared (§7, §8) |
-| 10 | Isolation cleanup | Before-and-after `unwind-protect` (origin) vs fresh-object binding (classic) | Both canonical: reset-macro for globals, binding-macro for objects (§7) |
+| 10 | Isolation cleanup | Before-and-after `unwind-protect` (origin) vs fresh-object binding (classic) | Both canonical (Meszaros' Fresh Fixture): reset-macro for globals, binding-macro for objects (§7) |
 | 11 | Async assertions | Polling helpers (origin) vs bare `sleep` (elsewhere) | Polling helpers with timeout mandatory for async (§7) |
-| 12 | Runner exports | `run-all-tests` + `run-suite` (all three FiveAM suites) | Export exactly these two (§5, §10) |
+| 12 | Runner exports | `run-all-tests` + `run-suite` (all three FiveAM suites) | Export exactly these two (§5, §11) |
+
+Rows 10 and 11 are two faces of the same defect Meszaros names the **Erratic
+Test** — a test whose result depends on state or timing left by another test or
+by the clock. Square's resolution is his **Fresh Fixture** discipline made
+mandatory (§7): every test builds its own state and waits on conditions rather
+than the wall clock, so order and scheduling can never change an outcome.
 
 
-## 14. Governance, Change Process, and Conformance
+## 15. Governance, Change Process, and Conformance
 
 ### Stewardship
 
@@ -607,7 +737,7 @@ Square is maintained under the same discipline it imposes on the suites it
 governs. A named **steward** owns the standard and its two controlled choices
 — the mandated stack (§3) and the assertion vocabulary (§9). Changes are
 proposed, reviewed, and versioned as Compass documents in the `SQUARE`
-namespace (Square's own documentation is authored under Compass; §16).
+namespace (Square's own documentation is authored under Compass; §17).
 
 ### Changing the standard
 
@@ -640,17 +770,17 @@ A suite conforms to Square when:
 - [ ] Every `def-test` opens with a docstring stating its invariant (§8).
 - [ ] Assertions follow the `is`-vs-`assert-that` rule of §3/§9.
 - [ ] Slow tests are segregated into `*-slow` suites and excluded by
-      `:skip-slow` (§6, §12).
+      `:skip-slow` (§6, §13).
 - [ ] A separate test system defines `test-op` → `run-all-tests` and the main
-      system links via `:in-order-to` (§10).
-- [ ] No homegrown assertion framework is used (§3, §13).
+      system links via `:in-order-to` (§11).
+- [ ] No homegrown assertion framework is used (§3, §14).
 
 Conformance is upheld by convention and by review — the `square-review` skill
-(§15) performs the judgment-level check, and a future validator may automate
-the mechanical parts (§17).
+(§16) performs the judgment-level check, and a future validator may automate
+the mechanical parts (§18).
 
 
-## 15. Skills and Templates
+## 16. Skills and Templates
 
 Square ships copyable templates and three opencode skills, mirroring
 Compass's `templates/` + `skills/` layout.
@@ -663,14 +793,14 @@ Compass's `templates/` + `skills/` layout.
   writes conforming `def-test`s (docstring-as-spec, correct `is`/`assert-that`
   choice, correct fixtures).
 - **`skills/square-review/`** — performs the judgment-level conformance review
-  of §14 that a mechanical validator cannot: suite-hierarchy fit, isolation
+  of §15 that a mechanical validator cannot: suite-hierarchy fit, isolation
   correctness, docstring quality, matcher appropriateness, and detection of
   non-conforming patterns.
 - **`skills/square-run/`** — loads the test system, runs it via `test-op` /
   `run-all-tests`, interprets the FiveAM report, and triages failures.
 
 
-## 16. Appendix — Relationship to Compass
+## 17. Appendix — Relationship to Compass
 
 Square and Compass are designed as a pair, and their seams are deliberate.
 
@@ -682,7 +812,7 @@ Square and Compass are designed as a pair, and their seams are deliberate.
   Compass's own derivation pipeline.
 - **A `Log`'s Verification section cites its suite.** Compass's `Log` genre
   carries a `## Verification` section stating the test-run command and pass
-  count. That command is Square's `test-op` seam (§10); the pass count is
+  count. That command is Square's `test-op` seam (§11); the pass count is
   `run-all-tests`' report. The Compass record and the Square suite are two
   halves of one claim: the `Log` says what was built, the suite proves it
   works.
@@ -696,7 +826,7 @@ Square and Compass are designed as a pair, and their seams are deliberate.
   Compass proves Square complete, Square proves Compass's examples true.
 
 
-## 17. Appendix — Forward-Looking Extensions
+## 18. Appendix — Forward-Looking Extensions
 
 *Non-normative; forward-looking. These are sanctioned directions, not present
 requirements.*
@@ -711,7 +841,7 @@ requirements.*
   an extension MAY add a per-project coverage profile (a floor percentage,
   enforced in CI) as a completeness signal — the correctness-side analogue of
   Compass's validation toolchain.
-- **A conformance validator.** The mechanical half of the §14 checklist —
+- **A conformance validator.** The mechanical half of the §15 checklist —
   package exports, suite descriptions present, docstrings present, no
   bare-`sleep`, no homegrown macros — is automatable. A future `square-lint`
   could enforce it in CI, leaving only the judgment-level review to

@@ -1,6 +1,6 @@
 ;;;; myproj-tests.asd — Test system for MYPROJ.
 ;;;;
-;;;; Square-conforming (see Square.md §10). A SEPARATE test system: depends on
+;;;; Square-conforming (see Square.md §11). A SEPARATE test system: depends on
 ;;;; the project plus FiveAM and cl-hamcrest; serial component order package ->
 ;;;; helpers -> test-*; test-op runs the suite via run-all-tests.
 ;;;;

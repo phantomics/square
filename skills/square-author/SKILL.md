@@ -22,7 +22,7 @@ the operational procedure. Section references below (§N) point into `Square.md`
 - **Test directory** — `test/` or `tests/`; match the project if one exists,
   else default to `test/` (§4).
 - **Test-system form** — sibling `<project>-tests.asd` or secondary
-  `<project>/test`; match the project, else default to sibling (§10).
+  `<project>/test`; match the project, else default to sibling (§11).
 - **Subsystems under test** — one child suite + one `test-*` file per
   subsystem (§6).
 
@@ -39,12 +39,12 @@ the operational procedure. Section references below (§N) point into `Square.md`
    hamcrest matcher import to those actually used; add `:shadow` entries for
    any symbol that clashes with the system under test, each with a comment
    naming the clash; export exactly `run-all-tests` and `run-suite`.
-4. In `helpers.lisp` (§6, §7, §10): define the root suite named `<project>`
+4. In `helpers.lisp` (§6, §7, §11): define the root suite named `<project>`
    and a described child suite per subsystem; keep the canonical
    `run-all-tests`/`run-suite` bodies (`run` → `explain!` → `results-status`);
    keep only the fixture forms the project needs (state macro, factory,
    polling, resource wrapper, builders).
-5. In the `.asd` (§10): set `:depends-on ("<project>" "fiveam"
+5. In the `.asd` (§11): set `:depends-on ("<project>" "fiveam"
    "hamcrest/fiveam" …)`, list components `:serial t` as package → helpers →
    `test-*`, and keep the `test-op` → `run-all-tests` perform. Add
    `:in-order-to ((asdf:test-op (asdf:test-op #:<test-system>)))` to the main
@@ -54,7 +54,7 @@ the operational procedure. Section references below (§N) point into `Square.md`
 ### B. Adding a subsystem test file
 
 1. Add a described child suite to `helpers.lisp` (and a `<subsystem>-slow`
-   suite if any test is slow; §6, §12).
+   suite if any test is slow; §6, §13).
 2. Create `test-<subsystem>.lisp` from `../../templates/test-subsystem.lisp`.
    Open with the `;;;;` preamble stating scope and **purity** (§8), then
    `(in-package #:<project>-tests)` and `(in-suite <subsystem>)`.
@@ -76,14 +76,14 @@ the operational procedure. Section references below (§N) point into `Square.md`
 4. **Isolate (§7).** Wrap any body touching shared state in the project's
    `with-clean-*` fixture. Use `make-test-*` factories for object setup. For
    async, use `wait-for-predicate` — never a bare `sleep`.
-5. **Name (§11).** kebab-case, describing the scenario.
+5. **Name (§12).** kebab-case, describing the scenario.
 6. Put file-only helpers as `defun`s at the top of the file; promote anything
    reused across files to `helpers.lisp`.
 
 ## Guardrails
 
 - **Never** introduce a homegrown assertion macro or a non-mandated framework
-  (§2, §3, §13). If migrating such code (e.g. a `check`-macro suite), convert
+  (§2, §3, §14). If migrating such code (e.g. a `check`-macro suite), convert
   each check to `is`/`assert-that` and adopt the suite hierarchy.
 - **Never** leave a `def-test` without a docstring.
 - **Never** rely on test order; if a test fails only in a full run, it has a

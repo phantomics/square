@@ -12,13 +12,13 @@ The four templates and the §-references that govern them:
 - `helpers.lisp` — the central suite hierarchy, the `run-all-tests`/`run-suite`
   runners, and the fixture forms: `with-clean-*` state macros, `make-test-*`
   factories, async polling, resource wrappers, and domain builders (§6, §7,
-  §10).
+  §11).
 - `test-subsystem.lisp` — an annotated exemplar test file: purity preamble,
   `in-package`/`in-suite`, file-local helpers, and docstring-as-spec
   `def-test`s showing both `is` and `assert-that` (§8, §9).
 - `project-tests.asd` — the separate test system: dependencies, serial
   component order, the `test-op` → `run-all-tests` perform, and the
-  `:in-order-to` link from the main system (§10).
+  `:in-order-to` link from the main system (§11).
 
 ## Substitutions
 
@@ -30,4 +30,4 @@ Replace throughout:
 
 The `square-author` skill (`../skills/square-author/`) performs this
 scaffolding and substitution; the `square-review` skill checks the result
-against the §14 conformance checklist.
+against the §15 conformance checklist.

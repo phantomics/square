@@ -6,7 +6,7 @@ description: Review a Common Lisp test suite for Square conformance — the judg
 # square-review
 
 Review skill for the **Square** testing standard. It performs the
-judgment-level conformance review of `../../Square.md` §14 — the parts that
+judgment-level conformance review of `../../Square.md` §15 — the parts that
 require reading intent, not just syntax. Section references (§N) point into
 `Square.md`.
 
@@ -60,18 +60,18 @@ cite the offending file and form.
 - `signals` used for expected errors (not a `handler-case` with `fail`).
 - Report-string assertions use `search` (containment), not exact equality.
 
-### 6. Categories and slow tests (§6, §12)
+### 6. Categories and slow tests (§6, §13)
 - Slow tests segregated into `*-slow` suites and excluded by `:skip-slow`.
 - Integration/loopback tests are still hermetic (in-image, ephemeral ports);
   nothing requires external orchestration (§2).
 
-### 7. ASDF contract (§10)
+### 7. ASDF contract (§11)
 - A separate test system depends on the project + `fiveam` +
   `hamcrest/fiveam`, lists components `:serial t` in package→helpers→test-*
   order, and defines `test-op` → `run-all-tests`.
 - The main system links via `:in-order-to`.
 
-### 8. Non-conforming patterns (§2, §3, §13)
+### 8. Non-conforming patterns (§2, §3, §14)
 - **Homegrown assertion macros** (a `check` macro, manual pass/fail counters)
   or **alternative frameworks** (Prove, Parachute, rove, `1am`, `sb-rt`).
   Flag as non-conforming and recommend migration to FiveAM + cl-hamcrest.
@@ -81,11 +81,11 @@ cite the offending file and form.
 Produce a review report for a human decision-maker: a short verdict
 (conforming / conforming-with-nits / non-conforming), then findings grouped by
 the headings above, each with file/form citation and a concrete fix. Map the
-findings back to the §14 conformance checklist.
+findings back to the §15 conformance checklist.
 
 ## Invariants
 
 - This skill **proposes** findings; it is never the approval authority. A human
-  accepts the suite; a future `square-lint` (§17) will automate the mechanical
+  accepts the suite; a future `square-lint` (§18) will automate the mechanical
   checks, leaving judgment here.
 - Read-only: it reports, it does not rewrite. Handoff fixes to `square-author`.

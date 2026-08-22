@@ -19,7 +19,7 @@ suite and makes sense of the result. Section references (§N) point into
 
 Prefer the ASDF seam; fall back to the runner functions at the REPL.
 
-### Full run via the ASDF contract (§10)
+### Full run via the ASDF contract (§11)
 ```lisp
 (asdf:test-system :myproj)        ; loads the test system and runs run-all-tests
 ```
@@ -31,12 +31,12 @@ sbcl --non-interactive \
 ```
 `run-all-tests` returns a boolean; map it to the process exit code for CI.
 
-### Fast development loop (§6, §12)
+### Fast development loop (§6, §13)
 ```lisp
 (myproj-tests:run-all-tests :skip-slow t)   ; omit the *-slow suites
 ```
 
-### A single suite while iterating (§10)
+### A single suite while iterating (§11)
 ```lisp
 (myproj-tests:run-suite :widgets)           ; keyword, string, or symbol
 ```
@@ -78,7 +78,7 @@ are zero failures and zero errors.
 6. **Report.** State the command run, the pass/fail/error counts, and — on
    failure — the failing test names with the expected/actual from the report.
    This is exactly what a Compass `Log`'s `## Verification` section records
-   (§16): the run command and the pass count.
+   (§17): the run command and the pass count.
 
 ## Invariants
 

@@ -1,6 +1,6 @@
 ;;;; test/helpers.lisp — Suite hierarchy, runners, and fixtures for MYPROJ.
 ;;;;
-;;;; Square-conforming (see Square.md §6, §7, §10). This file defines the whole
+;;;; Square-conforming (see Square.md §6, §7, §11). This file defines the whole
 ;;;; suite hierarchy in one place, the two exported runner functions, and the
 ;;;; fixtures every test file draws on. It MUST load after package.lisp and
 ;;;; before any test-*.lisp file.
@@ -30,7 +30,7 @@
   :in myproj)
 
 ;;; ============================================================
-;;; Test runners  (Square.md §10)
+;;; Test runners  (Square.md §11)
 ;;; ============================================================
 ;;;
 ;;; Both follow the canonical shape: run -> explain! -> results-status,
