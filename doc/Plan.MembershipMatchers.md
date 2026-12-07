@@ -1,5 +1,5 @@
 ---
-id:            SQUARE-DRAFT-membership-matchers
+id:            SQUARE-0003
 title:         Membership Matchers Plan
 genre:         Plan
 scope:         program
@@ -32,9 +32,9 @@ cites:
     locator:   "hamcrest.library.collection"
     external:  true
 decisions:
-  - SQUARE-DRAFT-membership-matchers-D1
-  - SQUARE-DRAFT-membership-matchers-D2
-  - SQUARE-DRAFT-membership-matchers-D3
+  - SQUARE-D6
+  - SQUARE-D7
+  - SQUARE-D8
 ---
 
 # Membership Matchers: Development Plan
@@ -94,7 +94,7 @@ documentation, and a 0.6.0 ChangeLog entry in `03b47a9`.
 
 ## Settled Decisions
 
-### SQUARE-DRAFT-membership-matchers-D1 — Bless has-item, has-items, and every-item
+### SQUARE-D6 — Bless has-item, has-items, and every-item
 
 **Status:** Proposed
 **Context:** The forces above. The owner has decided that Square takes the
@@ -126,7 +126,7 @@ forces above — no composition, poor diagnostics, vacuous truth). Bless only
 PyHamcrest has (rejected for now: `every-item` with an alternative matcher
 covers it, and the vocabulary grows only by need, §15).
 
-### SQUARE-DRAFT-membership-matchers-D2 — The phantomics fork provides the vocabulary
+### SQUARE-D7 — The phantomics fork provides the vocabulary
 
 **Status:** Proposed
 **Context:** The Quicklisp release, `cl-hamcrest-20230214-git`, lacks not only
@@ -146,7 +146,7 @@ matchers into a Square test-support system (rejected: duplicates the library
 and forks the vocabulary; offering them upstream to 40ants/cl-hamcrest is the
 better route).
 
-### SQUARE-DRAFT-membership-matchers-D3 — Square states a version; this is 0.2.0
+### SQUARE-D8 — Square states a version; this is 0.2.0
 
 **Status:** Proposed
 **Context:** Square §15 says the standard carries a semantic version and that a
@@ -165,10 +165,10 @@ Changes to `Spec.Square.md`:
 
 1. **§3, the stack** — names the phantomics fork at `03b47a9` as the
    cl-hamcrest that provides `hamcrest/fiveam` and the vocabulary
-   (SQUARE-DRAFT-membership-matchers-D2).
+   (SQUARE-D7).
 2. **§3, the matcher table** — gains `has-item`, `has-items`, `every-item`.
 3. **§3, the rule of thumb** — gains the choosing rule of
-   SQUARE-DRAFT-membership-matchers-D1.
+   SQUARE-D6.
 4. **§5, the package form** — imports the three matchers.
 5. **§9, the idiom table** — gains rows for inclusion, several members, a
    structured member, and a property of every member; its guidance notes that
@@ -176,7 +176,7 @@ Changes to `Spec.Square.md`:
    possibly-empty collection is vacuous.
 6. **§11** — notes that `"hamcrest/fiveam"` comes from the fork.
 7. **§15 and the front-matter** — the stated version
-   (SQUARE-DRAFT-membership-matchers-D3).
+   (SQUARE-D8).
 
 Derived changes, in the same change:
 

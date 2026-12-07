@@ -12,3 +12,7 @@
 (:id "SQUARE-O2" :kind :open-question :draft "SQUARE-DRAFT-authoring-assistance-O2" :host "SQUARE-0002" :date "2026-12-07" :by "Andrew Sengul")
 (:id "SQUARE-O3" :kind :open-question :draft "SQUARE-DRAFT-authoring-assistance-O3" :host "SQUARE-0002" :date "2026-12-07" :by "Andrew Sengul")
 (:id "SQUARE-O4" :kind :open-question :draft "SQUARE-DRAFT-authoring-assistance-O4" :host "SQUARE-0002" :date "2026-12-07" :by "Andrew Sengul")
+(:id "SQUARE-0003" :kind :document :draft "SQUARE-DRAFT-membership-matchers" :path "doc/Plan.MembershipMatchers.md" :date "2026-12-07" :by "Andrew Sengul")
+(:id "SQUARE-D6" :kind :decision :draft "SQUARE-DRAFT-membership-matchers-D1" :host "SQUARE-0003" :date "2026-12-07" :by "Andrew Sengul")
+(:id "SQUARE-D7" :kind :decision :draft "SQUARE-DRAFT-membership-matchers-D2" :host "SQUARE-0003" :date "2026-12-07" :by "Andrew Sengul")
+(:id "SQUARE-D8" :kind :decision :draft "SQUARE-DRAFT-membership-matchers-D3" :host "SQUARE-0003" :date "2026-12-07" :by "Andrew Sengul")

@@ -14,7 +14,7 @@ schema-version: "0.2.0"
 provenance:
   assistant:   opencode
 relates-to:
-  - SQUARE-DRAFT-membership-matchers
+  - SQUARE-0003
 ---
 
 # Square
@@ -820,7 +820,7 @@ namespace (Square's own documentation is authored under Compass; §17).
 Square carries a semantic version, recorded as `schema-version` in this
 document's front-matter. Its first stated version, 0.1.0, is the standard as of
 commit `0443304`; the membership-matcher amendment
-([SQUARE-DRAFT-membership-matchers](doc/Plan.MembershipMatchers.md)) raised it
+([SQUARE-0003](doc/Plan.MembershipMatchers.md)) raised it
 to 0.2.0. A change is proposed as a Compass `Plan` (or, for a single narrow
 decision, a `D`-record) against the `SQUARE` namespace, reviewed, and on
 acceptance the version is incremented:
