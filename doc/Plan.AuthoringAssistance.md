@@ -15,7 +15,7 @@ reviewed:      2026-12-07
 provenance:
   assistant:  opencode
 relates-to:
-  - SQUARE-DRAFT-square
+  - SQUARE-0001
 decisions:
   - SQUARE-DRAFT-authoring-assistance-D1
   - SQUARE-DRAFT-authoring-assistance-D2

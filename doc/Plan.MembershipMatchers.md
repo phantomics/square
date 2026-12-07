@@ -10,7 +10,7 @@ status:        Proposed
 provenance:
   assistant:   opencode
 relates-to:
-  - SQUARE-DRAFT-square
+  - SQUARE-0001
 cites:
   - title:     "phantomics/cl-hamcrest: add has-item, has-items and every-item matchers"
     locator:   "commit 0442ac2, src/matchers.lisp"
@@ -35,7 +35,7 @@ decisions:
 
 # Membership Matchers: Development Plan
 
-This Plan amends the Square standard ([SQUARE-DRAFT-square](../Spec.Square.md)) to
+This Plan amends the Square standard ([SQUARE-0001](../Spec.Square.md)) to
 add three membership matchers — `has-item`, `has-items`, and `every-item` — to
 its controlled assertion vocabulary (§3, §9), names the cl-hamcrest that
 provides them, and raises Square's version from 0.1.0 to 0.2.0. It follows the

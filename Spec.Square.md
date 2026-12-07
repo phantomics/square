@@ -1,11 +1,15 @@
 ---
-id:            SQUARE-DRAFT-square
+id:            SQUARE-0001
 title:         "Square: Software QUality Assurance Regimen & Ethos"
 genre:         Spec
 scope:         program
 program:       Square
 language:      en
-status:        Draft
+status:        Current
+authors:
+  - Andrew Sengul
+approved-by:   Andrew Sengul
+reviewed:      2026-12-07
 schema-version: "0.2.0"
 provenance:
   assistant:   opencode
