@@ -1,8 +1,8 @@
 # AGENTS.md — the Square repository
 
-This repository holds the Square testing standard (`Square.md`), the `square-*`
+This repository holds the Square testing standard (`Spec.Square.md`), the `square-*`
 skills (`skills/`), and the suite templates (`templates/`). Its own
-documentation is a Compass corpus in `doc/`, and `Square.md` is itself a Compass
+documentation is a Compass corpus in `doc/`, and `Spec.Square.md` is itself a Compass
 `Spec` whose front-matter carries the standard's version.
 
 ## Documentation — Compass
@@ -34,7 +34,7 @@ Facts for this repository:
 - Compass namespace: SQUARE (declared in `compass.sexp`, steward Andrew Sengul,
   solo approval)
 - Docs directory: `doc/`, flat; grouping via the `component:` field. The
-  standard itself, `Square.md`, is at the root.
+  standard itself, `Spec.Square.md`, is at the root.
 - The `compass` command: `~/src/lisp/compass/bin/compass` (run `make build`
   there if it is stale), or `compass` on the PATH after `make install`.
 - Federated repositories: COMPASS (`../../lisp/compass`), as in `compass.sexp`.
@@ -51,8 +51,8 @@ an assistant never sets `approved-by` or an authoritative status.
 
 ## Changing the standard
 
-`Square.md`'s vocabulary and stack are controlled (§3, §15): change them only
+`Spec.Square.md`'s vocabulary and stack are controlled (§3, §15): change them only
 through an accepted `Plan` or `D`-record in the `SQUARE` namespace, and raise
-`schema-version` in its front-matter on acceptance. When `Square.md` changes,
+`schema-version` in its front-matter on acceptance. When `Spec.Square.md` changes,
 update what is derived from it in the same change: `skills/reference/`, the
 `square-*` skills, and `templates/`.

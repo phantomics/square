@@ -1,13 +1,13 @@
 ;;;; test/test-widgets.lisp — Widget construction, validation, and lifecycle.
 ;;;;
 ;;;; Pure unit tests — no threads, no I/O. (State the file's PURITY here so a
-;;;; reader knows what the tests may assume; Square.md §8.)
+;;;; reader knows what the tests may assume; Spec.Square.md §8.)
 
 (in-package #:myproj-tests)
 (in-suite widgets)
 
 ;;; File-local helpers used only within this file live at the top as plain
-;;; DEFUNs (Square.md §8). Cross-file helpers belong in helpers.lisp.
+;;; DEFUNs (Spec.Square.md §8). Cross-file helpers belong in helpers.lisp.
 
 (defun expected-label (name size)
   "The label a widget of NAME and SIZE should render to."
@@ -20,7 +20,7 @@
 (def-test widget-defaults ()
   "A freshly-made widget carries its given name and size, and is not sealed."
   (let ((w (make-instance 'myproj:widget :name "Alpha" :size 5)))
-    ;; Structured/CLOS subject -> assert-that + has-slots (Square.md §3, §9).
+    ;; Structured/CLOS subject -> assert-that + has-slots (Spec.Square.md §3, §9).
     (assert-that w
       (has-slots 'myproj:name "Alpha"
                  'myproj:size 5
@@ -29,7 +29,7 @@
 (def-test widget-label-renders ()
   "A widget's label is its name followed by its size in brackets."
   (let ((w (make-instance 'myproj:widget :name "Beta" :size 2)))
-    ;; Scalar equality -> is (Square.md §3, §9).
+    ;; Scalar equality -> is (Spec.Square.md §3, §9).
     (is (string= (expected-label "Beta" 2)
                  (myproj:widget-label w)))))
 
@@ -48,7 +48,7 @@
     (is-true (myproj:widget-empty-p w))))
 
 ;;; ------------------------------------------------------------
-;;; Lifecycle (isolated via the store fixture; Square.md §7)
+;;; Lifecycle (isolated via the store fixture; Spec.Square.md §7)
 ;;; ------------------------------------------------------------
 
 (def-test widget-persists-and-loads ()
@@ -68,7 +68,7 @@
       (contains-in-any-order "One[1]" "Two[2]"))))
 
 ;;; ------------------------------------------------------------
-;;; Membership (Square.md §3 rule of thumb, §9)
+;;; Membership (Spec.Square.md §3 rule of thumb, §9)
 ;;; ------------------------------------------------------------
 
 (def-test widget-tags-include-default ()

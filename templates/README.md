@@ -1,7 +1,7 @@
 # Suite templates
 
 Copyable Common Lisp source implementing a Square-conforming test suite, per
-`../Square.md`. Unlike Compass's prose section-skeletons, these are real source
+`../Spec.Square.md`. Unlike Compass's prose section-skeletons, these are real source
 files: bootstrap a project's suite by copying them into `<project>/test/` and
 substituting the project name.
 

@@ -1,6 +1,6 @@
 ;;;; test/helpers.lisp — Suite hierarchy, runners, and fixtures for MYPROJ.
 ;;;;
-;;;; Square-conforming (see Square.md §6, §7, §11). This file defines the whole
+;;;; Square-conforming (see Spec.Square.md §6, §7, §11). This file defines the whole
 ;;;; suite hierarchy in one place, the two exported runner functions, and the
 ;;;; fixtures every test file draws on. It MUST load after package.lisp and
 ;;;; before any test-*.lisp file.
@@ -8,7 +8,7 @@
 (in-package #:myproj-tests)
 
 ;;; ============================================================
-;;; Suite hierarchy  (Square.md §6)
+;;; Suite hierarchy  (Spec.Square.md §6)
 ;;; ============================================================
 ;;;
 ;;; One root suite named for the project; one described child suite per
@@ -30,7 +30,7 @@
   :in myproj)
 
 ;;; ============================================================
-;;; Test runners  (Square.md §11)
+;;; Test runners  (Spec.Square.md §11)
 ;;; ============================================================
 ;;;
 ;;; Both follow the canonical shape: run -> explain! -> results-status,
@@ -62,7 +62,7 @@ Return T if all pass."
     (results-status results)))
 
 ;;; ============================================================
-;;; State fixtures  (Square.md §7)
+;;; State fixtures  (Spec.Square.md §7)
 ;;; ============================================================
 ;;;
 ;;; Two canonical isolation forms. Use the reset-macro when the subsystem
@@ -90,7 +90,7 @@ Ensures complete isolation between tests."
 ;;      (%reset-registry)))
 
 ;;; ============================================================
-;;; Factories  (Square.md §7)
+;;; Factories  (Spec.Square.md §7)
 ;;; ============================================================
 
 (defun make-test-widget (&key (store *test-store*)
@@ -104,7 +104,7 @@ Return the widget."
     widget))
 
 ;;; ============================================================
-;;; Async polling  (Square.md §7)
+;;; Async polling  (Spec.Square.md §7)
 ;;; ============================================================
 ;;;
 ;;; Never test async behavior with a bare SLEEP-then-assert; poll to a timeout.
@@ -120,7 +120,7 @@ Return T on success, NIL on timeout."
       (sleep interval))))
 
 ;;; ============================================================
-;;; Resource wrappers  (Square.md §7)
+;;; Resource wrappers  (Spec.Square.md §7)
 ;;; ============================================================
 ;;;
 ;;; Acquire, bind, run, release under unwind-protect. Example: a UDP socket.
@@ -138,7 +138,7 @@ Return T on success, NIL on timeout."
 ;;        (usocket:socket-close ,socket))))
 
 ;;; ============================================================
-;;; Domain builders  (Square.md §7)
+;;; Domain builders  (Spec.Square.md §7)
 ;;; ============================================================
 ;;;
 ;;; Small helpers so tests express intent, not boilerplate. Example: bytes.

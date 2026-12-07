@@ -9,4 +9,4 @@ assertion — so that the tests across a family of related projects read as one
 disciplined body of work. It is the correctness-proving companion to
 [Compass](../../lisp/compass/Compass.md), the documentation standard: where
 Compass draws and bounds a project's documents, Square proves them true.
-[Read the full specification](./Square.md) for more details.
+[Read the full specification](./Spec.Square.md) for more details.

@@ -1,7 +1,7 @@
 # Square project layout, package, suites, and naming
 
-Extracted from `../../Square.md` §4, §5, §6, §12. Derived reference data;
-`Square.md` is the source of truth.
+Extracted from `../../Spec.Square.md` §4, §5, §6, §12. Derived reference data;
+`Spec.Square.md` is the source of truth.
 
 ## Project layout (§4)
 

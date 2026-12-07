@@ -12,7 +12,7 @@ Regimen & Ethos). Use the `square-*` skills rather than improvising a suite:
 - `square-review` — judgment-level conformance review before accepting tests.
 - `square-run` — run the suite via the ASDF `test-op` seam and triage failures.
 
-The skills carry the standard and its reference bundle. Load @Square.md on
+The skills carry the standard and its reference bundle. Load @Spec.Square.md on
 demand only if you need the source text — do not preload it.
 
 Project-specific facts the skills cannot infer (fill these in):
@@ -24,9 +24,9 @@ Project-specific facts the skills cannot infer (fill these in):
 - cl-hamcrest: the phantomics fork at <commit, 03b47a9 or later>, found by ASDF
   at <path>                                  <!-- the Quicklisp release lacks
   hamcrest/fiveam, has-accessors, instance-of, and the membership matchers -->
-- Square version: <schema-version of Square.md the suite follows, e.g. 0.2.0>
+- Square version: <schema-version of Spec.Square.md the suite follows, e.g. 0.2.0>
 
-Essentials (full rules in Square.md): FiveAM + cl-hamcrest only — no homegrown
+Essentials (full rules in Spec.Square.md): FiveAM + cl-hamcrest only — no homegrown
 assertion macros or alternative frameworks; every test isolated via a
 `with-clean-*` fixture; no bare `sleep` in async tests (poll with a timeout);
 every `def-test` opens with a docstring stating the invariant it proves;

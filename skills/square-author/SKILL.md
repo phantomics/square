@@ -7,9 +7,9 @@ description: Scaffold and write Square-conforming Common Lisp tests. Use when cr
 
 Authoring skill for the **Square** testing standard (Software QUality
 Assurance Regimen & Ethos). It scaffolds new test systems and writes
-conforming tests. Read `../../Square.md` for the full standard; this skill is
+conforming tests. Read `../../Spec.Square.md` for the full standard; this skill is
 the operational procedure, tracked as `../../doc/Plan.AuthoringAssistance.md`.
-Section references below (§N) point into `Square.md`.
+Section references below (§N) point into `Spec.Square.md`.
 
 ## Reference material
 

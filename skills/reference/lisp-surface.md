@@ -1,6 +1,6 @@
 # Testing the Lisp-specific surface
 
-Extracted from `../../Square.md` §10. Derived reference data; `Square.md` is the
+Extracted from `../../Spec.Square.md` §10. Derived reference data; `Spec.Square.md` is the
 source of truth. These are the idioms for constructs distinctly Common Lisp's —
 where Square is *Common Lisp's* testing standard, not a generic one translated
 into parentheses. §§3–9 apply throughout; this file adds the CL-specific idioms.

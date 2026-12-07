@@ -4,7 +4,7 @@ This directory holds the Compass documents of the `SQUARE` namespace itself —
 the standard's own Plans, Logs, and reference material, authored under the
 Compass documentation standard (`../../../lisp/compass/Compass.md`) and proven,
 where they carry examples, under the Square testing standard defined in
-`../Square.md`. The pair is self-hosting: Compass proves Square complete,
+`../Spec.Square.md`. The pair is self-hosting: Compass proves Square complete,
 Square proves Compass's examples true.
 
 Anticipated follow-on documents live here as they are written:

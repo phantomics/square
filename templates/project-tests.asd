@@ -1,6 +1,6 @@
 ;;;; myproj-tests.asd — Test system for MYPROJ.
 ;;;;
-;;;; Square-conforming (see Square.md §11). A SEPARATE test system: depends on
+;;;; Square-conforming (see Spec.Square.md §11). A SEPARATE test system: depends on
 ;;;; the project plus FiveAM and cl-hamcrest; serial component order package ->
 ;;;; helpers -> test-*; test-op runs the suite via run-all-tests.
 ;;;;
@@ -9,7 +9,7 @@
 ;;;; conforming — pick one and be consistent within the project.
 ;;;;
 ;;;; "hamcrest/fiveam" is provided by the phantomics fork of cl-hamcrest, at
-;;;; 03b47a9 or later (Square.md §3, §11). The Quicklisp release lacks it, so the
+;;;; 03b47a9 or later (Spec.Square.md §3, §11). The Quicklisp release lacks it, so the
 ;;;; fork must be where ASDF finds it (local-projects or an ocicl checkout).
 ;;;;
 ;;;; The MAIN system links here with:

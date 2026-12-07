@@ -8,7 +8,7 @@ description: Load, run, and triage a Square-conforming Common Lisp test suite. U
 Execution and triage skill for the **Square** testing standard. It runs a
 suite and makes sense of the result. It is tracked as
 `../../doc/Plan.AuthoringAssistance.md`. Section references (§N) point into
-`../../Square.md`.
+`../../Spec.Square.md`.
 
 ## Reference material
 

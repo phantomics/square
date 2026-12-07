@@ -1,7 +1,7 @@
 # Square fixtures, isolation, and the testing ladder
 
-Extracted from `../../Square.md` §7 and §13. Derived reference data;
-`Square.md` is the source of truth.
+Extracted from `../../Spec.Square.md` §7 and §13. Derived reference data;
+`Spec.Square.md` is the source of truth.
 
 ## The isolation ethos (§7)
 

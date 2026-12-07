@@ -1,6 +1,6 @@
 # Shared reference bundle for the Square skills
 
-Compact, derived extractions from `../../Square.md` that the Square skills
+Compact, derived extractions from `../../Spec.Square.md` that the Square skills
 (`square-author`, `square-review`, `square-run`) read on demand, so each skill
 need not re-derive the rules from the full standard on every invocation.
 
@@ -19,6 +19,6 @@ need not re-derive the rules from the full standard on every invocation.
   constructs: macros, conditions and restarts, CLOS/MOP, reader/printer
   round-trips, packages, and mgl-pax transcripts (§10).
 
-**`Square.md` is the source of truth.** This bundle is a convenience projection
+**`Spec.Square.md` is the source of truth.** This bundle is a convenience projection
 of it. If the two disagree, the standard wins; update this bundle to match. This
 directory has no `SKILL.md`, so the skill loader does not treat it as a skill.

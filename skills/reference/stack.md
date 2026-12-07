@@ -1,7 +1,7 @@
 # Square testing stack and assertion reference
 
-Extracted from `../../Square.md` §3 and §9. Derived reference data;
-`Square.md` is the source of truth. The stack and the assertion vocabulary are
+Extracted from `../../Spec.Square.md` §3 and §9. Derived reference data;
+`Spec.Square.md` is the source of truth. The stack and the assertion vocabulary are
 **controlled choices**: enlarging them requires an accepted amendment (§15).
 
 ## The two-library mandate (§3)

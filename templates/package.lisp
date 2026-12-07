@@ -1,14 +1,14 @@
 ;;;; test/package.lisp — Test package for MYPROJ.
 ;;;;
-;;;; Square-conforming (see Square.md §5). Uses FiveAM for definition/running
+;;;; Square-conforming (see Spec.Square.md §5). Uses FiveAM for definition/running
 ;;;; and cl-hamcrest for composable, CLOS-aware assertions. The matchers come
 ;;;; from the phantomics cl-hamcrest fork (03b47a9 or later), not the Quicklisp
-;;;; release (Square.md §3).
+;;;; release (Spec.Square.md §3).
 
 (defpackage #:myproj-tests
   (:use #:cl #:myproj)
   ;; Import FiveAM symbols explicitly to avoid package-lock conflicts with
-  ;; symbols the system under test may export (Square.md §5).
+  ;; symbols the system under test may export (Spec.Square.md §5).
   (:import-from #:fiveam
                 #:def-suite #:in-suite #:def-test #:test
                 #:is #:is-true #:is-false #:signals #:finishes

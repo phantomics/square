@@ -35,7 +35,7 @@ decisions:
 
 # Membership Matchers: Development Plan
 
-This Plan amends the Square standard ([SQUARE-DRAFT-square](../Square.md)) to
+This Plan amends the Square standard ([SQUARE-DRAFT-square](../Spec.Square.md)) to
 add three membership matchers — `has-item`, `has-items`, and `every-item` — to
 its controlled assertion vocabulary (§3, §9), names the cl-hamcrest that
 provides them, and raises Square's version from 0.1.0 to 0.2.0. It follows the
@@ -85,7 +85,7 @@ documentation, and a 0.6.0 ChangeLog entry in `03b47a9`.
   a rule for choosing among them and the existing collection matchers.
 - State which cl-hamcrest a conforming suite depends on.
 - Give Square a stated version, and raise it for this additive change.
-- Keep everything derived from `Square.md` — the reference bundle, the skills,
+- Keep everything derived from `Spec.Square.md` — the reference bundle, the skills,
   the templates — in step with it, in the same change.
 
 ## Settled Decisions
@@ -146,8 +146,8 @@ better route).
 
 **Status:** Proposed
 **Context:** Square §15 says the standard carries a semantic version and that a
-newly blessed matcher is a minor change, but `Square.md` stated no version.
-**Decision:** `Square.md` becomes a Compass `Spec` whose front-matter carries
+newly blessed matcher is a minor change, but `Spec.Square.md` stated no version.
+**Decision:** `Spec.Square.md` becomes a Compass `Spec` whose front-matter carries
 `schema-version`, as Compass's own standard does. The standard as of commit
 `0443304` is version 0.1.0; this amendment raises it to 0.2.0. §15 says where
 the version is recorded.
@@ -157,7 +157,7 @@ the standard could not see it). Start at 1.0.0 (rejected: the standard is still
 
 ## The Amendment
 
-Changes to `Square.md`:
+Changes to `Spec.Square.md`:
 
 1. **§3, the stack** — names the phantomics fork at `03b47a9` as the
    cl-hamcrest that provides `hamcrest/fiveam` and the vocabulary
@@ -221,9 +221,9 @@ Table: Prior systems and what this plan draws from each.
 
 1. **Fork (done).** The matchers, tests, and documents in phantomics
    cl-hamcrest at `03b47a9`.
-2. **Amendment (this change).** `Square.md` at 0.2.0 and its derived files.
+2. **Amendment (this change).** `Spec.Square.md` at 0.2.0 and its derived files.
 3. **Acceptance.** The steward accepts this Plan; `compass assign` numbers it
-   and `Square.md` when asked.
+   and `Spec.Square.md` when asked.
 4. **Seed.** SEED-0019 step 6 converts Seed's suites with the three matchers.
 5. **Upstream.** Offer the matchers to 40ants/cl-hamcrest; when a release
    carries them, amend §3 to name it (a patch change).

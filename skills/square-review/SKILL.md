@@ -6,10 +6,10 @@ description: Review a Common Lisp test suite for Square conformance — the judg
 # square-review
 
 Review skill for the **Square** testing standard. It performs the
-judgment-level conformance review of `../../Square.md` §15 — the parts that
+judgment-level conformance review of `../../Spec.Square.md` §15 — the parts that
 require reading intent, not just syntax. It is tracked as
 `../../doc/Plan.AuthoringAssistance.md`. Section references (§N) point into
-`Square.md`.
+`Spec.Square.md`.
 
 ## Reference material
 

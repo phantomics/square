@@ -32,7 +32,7 @@ open-questions:
 # Square Authoring-Assistance Layer: Development Plan
 
 This document plans the authoring-assistance layer of the Square testing
-standard (`../Square.md` §16): the set of LLM-assisted skills that help authors
+standard (`../Spec.Square.md` §16): the set of LLM-assisted skills that help authors
 scaffold, review, and run Square-conforming test suites. It records what the
 layer is, which skills it ships, the shared reference bundle they draw on, and
 the invariant that keeps assistance subordinate to human review and — when it
@@ -113,13 +113,13 @@ drift).
 ### SQUARE-DRAFT-authoring-assistance-D3 — Five-file shared reference bundle
 
 **Status:** Implemented
-**Context:** All three skills need the same extracted slices of `Square.md`
+**Context:** All three skills need the same extracted slices of `Spec.Square.md`
 (the assertion vocabulary, the layout/package/suite rules, the fixture forms, the
 conformance checklist, the Lisp-specific idioms). Re-deriving these from the full
 standard on every invocation is wasteful and drift-prone.
 **Decision:** A shared `skills/reference/` bundle holds five focused files —
 `stack.md`, `layout.md`, `fixtures.md`, `conformance.md`, `lisp-surface.md` —
-each a projection of specific Square sections, read on demand. `Square.md`
+each a projection of specific Square sections, read on demand. `Spec.Square.md`
 remains the source of truth; the bundle is a convenience projection.
 **Alternatives:** Inline the standard data in every `SKILL.md` (rejected:
 duplication drifts). One coarse reference file (rejected: the five concerns map
@@ -153,7 +153,7 @@ the model when to use them and the project's specifics).
 **Decision:** (1) Discovery is by **global registration** — the user's
 `~/.config/opencode/opencode.json` lists both skill folders by absolute path in
 `skills.paths`. Pointing at the real in-repo locations keeps each skill's
-relative references (`../../Square.md`, `../reference/*.md`, `../../templates/`)
+relative references (`../../Spec.Square.md`, `../reference/*.md`, `../../templates/`)
 resolvable, because the skill tool resolves them against the skill's own
 directory regardless of the working directory. (2) Activation is by a committed
 per-project root `AGENTS.md`, assembled from composable per-standard fragments
@@ -228,7 +228,7 @@ front-matter `provenance:` slot.
 ### SQUARE-DRAFT-authoring-assistance-O4 — Portable reference targets for distribution
 
 Global registration (SQUARE-DRAFT-authoring-assistance-D5) uses absolute local paths, and the
-`AGENTS.snippet.md` `@Square.md` reference assumes the standard is reachable on
+`AGENTS.snippet.md` `@Spec.Square.md` reference assumes the standard is reachable on
 disk — neither is portable across machines or teammates. Should distribution move
 to `skills.urls` / a `.well-known/skills/` endpoint, a git submodule, or a
 published package, so a federation shares one canonical source rather than

@@ -1,7 +1,7 @@
 # Square runners, ASDF contract, conformance, and non-conforming patterns
 
-Extracted from `../../Square.md` §2, §11, §14, §15. Derived reference data;
-`Square.md` is the source of truth.
+Extracted from `../../Spec.Square.md` §2, §11, §14, §15. Derived reference data;
+`Spec.Square.md` is the source of truth.
 
 ## Runner functions (§11)
 
