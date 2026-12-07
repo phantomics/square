@@ -6,7 +6,11 @@ scope:         program
 program:       Square
 component:     vocabulary
 language:      en
-status:        Proposed
+status:        Accepted
+authors:
+  - Andrew Sengul
+approved-by:   Andrew Sengul
+reviewed:      2026-12-07
 provenance:
   assistant:   opencode
 relates-to:
