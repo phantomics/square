@@ -1,3 +1,18 @@
+---
+id:            SQUARE-DRAFT-square
+title:         "Square: Software QUality Assurance Regimen & Ethos"
+genre:         Spec
+scope:         program
+program:       Square
+language:      en
+status:        Draft
+schema-version: "0.2.0"
+provenance:
+  assistant:   opencode
+relates-to:
+  - SQUARE-DRAFT-membership-matchers
+---
+
 # Square
 
 **Software QUality Assurance Regimen & Ethos**
@@ -193,6 +208,14 @@ instance, a condition, a plist/alist/hash-table, or a collection whose
 contents (not identity) matter — because a matcher both reads as a
 specification and prints a precise diagnostic when it fails.
 
+**Which cl-hamcrest.** The vocabulary below is provided by the phantomics fork
+of cl-hamcrest, at commit `03b47a9` (the membership matchers' code is in
+`0442ac2`; `03b47a9` adds their tests and documents). The Quicklisp release,
+`cl-hamcrest-20230214-git`, lacks the `hamcrest/fiveam` system, `has-accessors`,
+`instance-of`, and the membership matchers. A suite that depends on this
+vocabulary therefore depends on the fork until the matchers reach a release, and
+a project records it as the cl-hamcrest its tests need (in its `AGENTS.md`).
+
 The matcher vocabulary a conforming suite may rely on:
 
 | Matcher | Asserts |
@@ -204,8 +227,16 @@ The matcher vocabulary a conforming suite may rely on:
 | `has-length` | A sequence has a given length. |
 | `contains` | A sequence contains exactly these elements, in order. |
 | `contains-in-any-order` | …in any order. |
+| `has-item` | A sequence includes an element equal to a value, or matching a matcher. |
+| `has-items` | A sequence includes elements matching each of several values or matchers, in any order. |
+| `every-item` | Every element of a non-empty sequence matches a value or matcher. |
 | `has-all` | All of several matchers hold (conjunction). |
 | `any` / `_` | Wildcard placeholders within a larger matcher. |
+
+The membership matchers accept any sequence — lists and vectors, strings
+element by element — and compare raw values with `equal`. An empty sequence
+fails all three. `has-items` allows extra elements and lets one element satisfy
+several expected items.
 
 ### The rule of thumb
 
@@ -215,6 +246,23 @@ object with three separate `is` forms SHOULD instead use one `assert-that`
 with `has-slots`, because the matcher names the contract and localizes the
 failure. Conversely, wrapping a plain `(= 1 (length x))` in a matcher adds
 nothing; prefer `is`.
+
+For a collection, choose by what the contract is:
+
+- `contains` / `contains-in-any-order` when the **exact** contents are the
+  contract;
+- `has-item` / `has-items` when **inclusion** is the contract and the other
+  members are incidental;
+- `every-item` when a property of **every** member is the contract;
+- a plain `(is (member x list))` stays acceptable for a scalar standing alone,
+  by the same rule that says not to wrap a trivial predicate. `has-item` is
+  called for when the check sits inside a composite matcher (a field of an
+  object checked with `has-accessors`), or its item is itself structured.
+
+`contains` walks its input as a list: given a vector (JSON parsed to vectors,
+for instance) it signals a `type-error`, which FiveAM reports as an error, not a
+failure. For a vector whose exact order is the contract, coerce it to a list
+first; `contains-in-any-order` and the membership matchers accept vectors.
 
 
 ## 4. Project Layout
@@ -286,6 +334,7 @@ The canonical form (see `templates/package.lisp`):
                 #:has-plist-entries #:has-alist-entries #:has-hash-entries
                 #:hasnt-plist-keys #:has-type #:instance-of
                 #:has-length #:contains #:contains-in-any-order
+                #:has-item #:has-items #:every-item
                 #:any #:_)
   ;; (:shadow #:label #:description #:body)   ; only if the SUT conflicts
   (:export #:run-all-tests #:run-suite))
@@ -502,6 +551,10 @@ reference, with the idiom for each common situation.
 | A plist/alist/hash content | `(assert-that pl (has-plist-entries :k 1))` |
 | A collection's exact contents | `(assert-that xs (contains 1 2 3))` |
 | …order-independent | `(assert-that xs (contains-in-any-order 3 1 2))` |
+| A collection includes an element | `(assert-that xs (has-item :foo))` |
+| …elements, among others | `(assert-that xs (has-items :foo :bar))` |
+| …an element of a given shape | `(assert-that errors (has-item (has-plist-entries :field :title)))` |
+| Every element has a property | `(assert-that fields (every-item (has-accessors 'mfn-by (has-item :observing))))` |
 | Type membership | `(assert-that v (has-type 'integer))` |
 | Report-string content | `(is (search "substr" (princ-to-string c)))` |
 
@@ -514,6 +567,14 @@ Guidance:
   it equals an exact string — exact report strings are brittle.
 - Avoid asserting on incidental details (hash ordering, pointer identity,
   timestamps) unless they are the behavior under test.
+- Fold a membership check into the matcher that states the rest of the
+  contract: `(assert-that obj (has-accessors 'by (has-item :entering) 'value
+  "Hello"))`, not an `assert-that` on `obj` beside an `(is (member … (by
+  obj)))`.
+- `every-item` fails on an empty sequence, so "every item" never holds
+  vacuously. `(is (every …))` over a collection that may be empty is a vacuous
+  assertion: it passes when there is nothing to check. Use `every-item`, and
+  where the contract is "every item, if any", check emptiness explicitly.
 
 
 ## 10. Testing the Lisp-Specific Surface
@@ -639,7 +700,10 @@ Tests are packaged as a **separate ASDF system** — either `<project>-tests`
 system:
 
 - `:depends-on` the project plus `"fiveam"` and `"hamcrest/fiveam"` (and any
-  test-only libraries).
+  test-only libraries). `"hamcrest/fiveam"` is provided by the phantomics fork
+  of cl-hamcrest named in §3, not by the Quicklisp release; the fork must be
+  where ASDF finds it (a local-projects or ocicl checkout at `03b47a9` or
+  later).
 - Declares its components `:serial t` in the order package → helpers →
   `test-*` files (§4).
 - Defines `:perform (test-op (o s) (uiop:symbol-call :<project>-tests
@@ -749,9 +813,13 @@ namespace (Square's own documentation is authored under Compass; §17).
 
 ### Changing the standard
 
-Square carries a semantic version. A change is proposed as a Compass `Plan`
-(or, for a single narrow decision, a `D`-record) against the `SQUARE`
-namespace, reviewed, and on acceptance the version is incremented:
+Square carries a semantic version, recorded as `schema-version` in this
+document's front-matter. Its first stated version, 0.1.0, is the standard as of
+commit `0443304`; the membership-matcher amendment
+([SQUARE-DRAFT-membership-matchers](doc/Plan.MembershipMatchers.md)) raised it
+to 0.2.0. A change is proposed as a Compass `Plan` (or, for a single narrow
+decision, a `D`-record) against the `SQUARE` namespace, reviewed, and on
+acceptance the version is incremented:
 
 - **patch** — clarifications and editorial fixes;
 - **minor** — additive, backward-compatible changes (a newly-blessed matcher,
@@ -770,7 +838,8 @@ A suite conforms to Square when:
 - [ ] Tests live in a flat `test/`|`tests/` dir with `package.lisp` +
       `helpers.lisp` + `test-*.lisp` (§4).
 - [ ] The `<project>-tests` package imports FiveAM and cl-hamcrest per §5 and
-      exports exactly `run-all-tests` and `run-suite`.
+      exports exactly `run-all-tests` and `run-suite`; the cl-hamcrest is the
+      phantomics fork that provides the §3 vocabulary.
 - [ ] A single root suite with described child suites is defined centrally in
       `helpers.lisp` (§6).
 - [ ] Every test touching shared state is isolated via a `with-clean-*`

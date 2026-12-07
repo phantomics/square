@@ -64,6 +64,7 @@ Canonical form (see `../../templates/package.lisp`):
                 #:has-plist-entries #:has-alist-entries #:has-hash-entries
                 #:hasnt-plist-keys #:has-type #:instance-of
                 #:has-length #:contains #:contains-in-any-order
+                #:has-item #:has-items #:every-item
                 #:any #:_)
   ;; (:shadow #:label #:description #:body)   ; only if the SUT conflicts
   (:export #:run-all-tests #:run-suite))

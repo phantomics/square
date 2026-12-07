@@ -67,13 +67,16 @@ The copyable source templates live in `../../templates/`.
    "hamcrest/fiveam" …)`, list components `:serial t` as package → helpers →
    `test-*`, and keep the `test-op` → `run-all-tests` perform. Add
    `:in-order-to ((asdf:test-op (asdf:test-op #:<test-system>)))` to the main
-   system.
+   system. `"hamcrest/fiveam"` must resolve to the phantomics cl-hamcrest fork
+   (§3), not the Quicklisp release: confirm the fork is checked out where ASDF
+   finds it (local-projects or ocicl), and record it in the next step.
 6. **Offer the AGENTS snippet.** Offer to install `../../templates/AGENTS.snippet.md`
    (the Square testing block) into the project's root `AGENTS.md`, so a fresh
    OpenCode session routes test work to the `square-*` skills. If the project has
    no `AGENTS.md`, create it from the snippet; if one exists, **append** the
    Square section rather than overwriting. Fill the project-specific facts
-   (namespace, test dir, test-system form, run command). If the project also uses
+   (namespace, test dir, test-system form, run command, and the cl-hamcrest the
+   tests need — the fork and its commit). If the project also uses
    Compass, `compass-author` installs the matching documentation block; the two
    sections concatenate in one `AGENTS.md`.
 7. Verify it loads and runs with the `square-run` skill.
@@ -98,8 +101,16 @@ The copyable source templates live in `../../templates/`.
    - error expected → `signals`; clean completion → `finishes`;
    - CLOS instance or condition → `assert-that` + `has-slots`/`has-accessors`;
    - associative structure → `has-plist-entries` / `has-hash-entries` / …;
-   - collection contents → `contains` / `contains-in-any-order`.
-   Prefer one `assert-that (has-slots …)` over several `is` on accessors.
+   - collection, exact contents → `contains` / `contains-in-any-order`;
+   - collection, inclusion (others incidental) → `has-item` / `has-items`,
+     with a matcher as the item when it is structured;
+   - collection, a property of every member → `every-item` (never
+     `(is (every …))`, which passes on an empty list).
+   Prefer one `assert-that (has-slots …)` over several `is` on accessors, and
+   fold a field's membership into it (`(has-accessors 'by (has-item :x) …)`)
+   rather than adding a separate `(is (member …))`. A lone
+   `(is (member x list))` on a scalar is fine. `contains` does not accept
+   vectors; coerce, or use `contains-in-any-order` / the membership matchers.
 4. **Isolate (§7).** Wrap any body touching shared state in the project's
    `with-clean-*` fixture. Use `make-test-*` factories for object setup. For
    async, use `wait-for-predicate` — never a bare `sleep`.

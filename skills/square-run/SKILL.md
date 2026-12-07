@@ -75,6 +75,19 @@ are zero failures and zero errors.
 
 1. **Errors before failures.** An `E` often means a fixture or load problem
    that cascades; fix those first, then re-run.
+   - **Wrong cl-hamcrest loaded (§3).** If loading fails with
+     `Component "hamcrest/fiveam" not found`, or the test package's
+     `defpackage` fails because `HAS-ITEM`, `HAS-ITEMS`, `EVERY-ITEM`,
+     `HAS-ACCESSORS`, or `INSTANCE-OF` is not found in `HAMCREST/MATCHERS`, ASDF
+     found the Quicklisp release (or a fork older than `03b47a9`) instead of
+     the phantomics fork. Check with
+     `(asdf:system-source-directory "hamcrest")`, then put the fork where ASDF
+     finds it first (local-projects or ocicl). This is an environment problem,
+     not a code defect: report it, don't edit the suite.
+   - A `type-error` saying a vector "is not of type LIST" inside an
+     `assert-that` usually means `contains` was given a vector; route to
+     `square-author` (coerce, or use `contains-in-any-order` / the membership
+     matchers).
 2. **Isolate the failing test.** Re-run just its suite (`run-suite`) or, at the
    REPL, the single `def-test` via `(fiveam:run! 'test-name)`.
 3. **Order dependence (§7).** If a test passes alone but fails in a full run,

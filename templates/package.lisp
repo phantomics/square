@@ -1,7 +1,9 @@
 ;;;; test/package.lisp — Test package for MYPROJ.
 ;;;;
 ;;;; Square-conforming (see Square.md §5). Uses FiveAM for definition/running
-;;;; and cl-hamcrest for composable, CLOS-aware assertions.
+;;;; and cl-hamcrest for composable, CLOS-aware assertions. The matchers come
+;;;; from the phantomics cl-hamcrest fork (03b47a9 or later), not the Quicklisp
+;;;; release (Square.md §3).
 
 (defpackage #:myproj-tests
   (:use #:cl #:myproj)
@@ -27,6 +29,9 @@
                 #:has-length
                 #:contains
                 #:contains-in-any-order
+                #:has-item
+                #:has-items
+                #:every-item
                 #:any
                 #:_)
   ;; Shadow any symbol that conflicts with MYPROJ. Name the conflict.

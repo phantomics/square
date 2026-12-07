@@ -33,7 +33,9 @@ Tests are packaged as a **separate ASDF system** — either `<project>-tests` (a
 sibling `.asd`) or `<project>/test` (a secondary system). Either is conforming;
 be consistent within a project. The test system:
 
-- `:depends-on` the project plus `"fiveam"` and `"hamcrest/fiveam"`.
+- `:depends-on` the project plus `"fiveam"` and `"hamcrest/fiveam"`. The latter
+  comes from the phantomics cl-hamcrest fork at `03b47a9` or later, not the
+  Quicklisp release (§3); the fork must be where ASDF finds it.
 - Declares components `:serial t` in the order package → helpers → `test-*`.
 - Defines `:perform (test-op (o s) (uiop:symbol-call :<project>-tests :run-all-tests))`.
 - The main system links via `:in-order-to ((test-op (test-op #:<project>/test)))`.
@@ -75,7 +77,8 @@ A suite conforms to Square when:
 - [ ] Tests live in a flat `test/`|`tests/` dir with `package.lisp` +
       `helpers.lisp` + `test-*.lisp` (§4).
 - [ ] The `<project>-tests` package imports FiveAM and cl-hamcrest per §5 and
-      exports exactly `run-all-tests` and `run-suite`.
+      exports exactly `run-all-tests` and `run-suite`; the cl-hamcrest is the
+      phantomics fork that provides the §3 vocabulary.
 - [ ] A single root suite with described child suites is defined centrally in
       `helpers.lisp` (§6).
 - [ ] Every test touching shared state is isolated via a `with-clean-*` fixture;
@@ -98,6 +101,11 @@ A suite conforms to Square when:
 - **Missing/mechanics-only docstrings** ("checks byte 2" rather than the
   invariant).
 - **Exact-string assertions on report strings** (use `search` containment).
+- **Vacuous `(is (every …))`** over a collection that may be empty — it passes
+  with nothing to check; use `every-item`, which fails on an empty sequence (§9).
+- **A split membership contract**: `(is (member …))` on a field beside an
+  `assert-that` on the same object; fold it in as `has-item` inside the
+  composite matcher (§3, §9).
 
 ## Inconsistency-resolution reference (§14)
 

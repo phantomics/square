@@ -8,14 +8,20 @@ substituting the project name.
 The four templates and the §-references that govern them:
 
 - `package.lisp` — the `<project>-tests` package: explicit FiveAM import,
-  cl-hamcrest matcher import, `:shadow` slot, and the two exports (§5).
+  cl-hamcrest matcher import (including the membership matchers `has-item`,
+  `has-items`, `every-item`), `:shadow` slot, and the two exports (§5).
 - `helpers.lisp` — the central suite hierarchy, the `run-all-tests`/`run-suite`
   runners, and the fixture forms: `with-clean-*` state macros, `make-test-*`
   factories, async polling, resource wrappers, and domain builders (§6, §7,
   §11).
 - `test-subsystem.lisp` — an annotated exemplar test file: purity preamble,
   `in-package`/`in-suite`, file-local helpers, and docstring-as-spec
-  `def-test`s showing both `is` and `assert-that` (§8, §9).
+  `def-test`s showing both `is` and `assert-that`, and the membership matchers
+  folded into a composite matcher and used for "every item" (§3, §8, §9).
+
+The templates assume the phantomics fork of cl-hamcrest at `03b47a9` or later
+(§3); the Quicklisp release lacks `hamcrest/fiveam` and several matchers they
+use.
 - `project-tests.asd` — the separate test system: dependencies, serial
   component order, the `test-op` → `run-all-tests` perform, and the
   `:in-order-to` link from the main system (§11).

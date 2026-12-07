@@ -76,6 +76,19 @@ cite the offending file and form.
   matcher-wrapping of trivial scalars.
 - `signals` used for expected errors (not a `handler-case` with `fail`).
 - Report-string assertions use `search` (containment), not exact equality.
+- Collection matchers fit the contract: `contains`/`contains-in-any-order` for
+  exact contents, `has-item`/`has-items` for inclusion, `every-item` for a
+  property of every member. Flag:
+  - `(is (member …))` on a field beside an `assert-that` on the same object —
+    fold it into the composite matcher as `has-item`. (A lone
+    `(is (member x list))` on a scalar is fine.)
+  - `(is (every …))` over a collection that may be empty — vacuous; use
+    `every-item`, which fails on an empty sequence.
+  - `contains` applied to a vector (e.g. parsed JSON) — it signals a
+    `type-error`; coerce to a list, or use `contains-in-any-order` or the
+    membership matchers.
+- The suite loads the phantomics cl-hamcrest fork (§3); depending on the
+  Quicklisp release is a defect, not a style note.
 
 ### 6. Categories and slow tests (§6, §13)
 - Slow tests segregated into `*-slow` suites and excluded by `:skip-slow`.

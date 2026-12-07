@@ -8,6 +8,10 @@
 ;;;; `<project>/test` form (a second defsystem inside the main .asd) is equally
 ;;;; conforming — pick one and be consistent within the project.
 ;;;;
+;;;; "hamcrest/fiveam" is provided by the phantomics fork of cl-hamcrest, at
+;;;; 03b47a9 or later (Square.md §3, §11). The Quicklisp release lacks it, so the
+;;;; fork must be where ASDF finds it (local-projects or an ocicl checkout).
+;;;;
 ;;;; The MAIN system links here with:
 ;;;;   :in-order-to ((asdf:test-op (asdf:test-op #:myproj-tests)))
 ;;;; so that (asdf:test-system :myproj) runs the suite.

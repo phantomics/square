@@ -21,8 +21,14 @@ Project-specific facts the skills cannot infer (fill these in):
 - Test directory: test/ | tests/            <!-- pick one; be consistent -->
 - Test-system form: sibling <project>-tests | secondary <project>/test
 - Run command: `sbcl --non-interactive --eval '(asdf:test-system :<project>)'`
+- cl-hamcrest: the phantomics fork at <commit, 03b47a9 or later>, found by ASDF
+  at <path>                                  <!-- the Quicklisp release lacks
+  hamcrest/fiveam, has-accessors, instance-of, and the membership matchers -->
+- Square version: <schema-version of Square.md the suite follows, e.g. 0.2.0>
 
 Essentials (full rules in Square.md): FiveAM + cl-hamcrest only — no homegrown
 assertion macros or alternative frameworks; every test isolated via a
 `with-clean-*` fixture; no bare `sleep` in async tests (poll with a timeout);
-every `def-test` opens with a docstring stating the invariant it proves.
+every `def-test` opens with a docstring stating the invariant it proves;
+inclusion is `has-item`/`has-items` and "every member" is `every-item`, never a
+vacuous `(is (every …))`.

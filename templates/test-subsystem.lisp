@@ -66,3 +66,27 @@
     (is (= 2 (length (myproj:store-list *test-store*))))
     (assert-that (mapcar #'myproj:widget-label (myproj:store-list *test-store*))
       (contains-in-any-order "One[1]" "Two[2]"))))
+
+;;; ------------------------------------------------------------
+;;; Membership (Square.md §3 rule of thumb, §9)
+;;; ------------------------------------------------------------
+
+(def-test widget-tags-include-default ()
+  "A new widget's tags include :fresh, whatever other tags it was given."
+  (let ((w (make-instance 'myproj:widget :name "Delta" :size 4
+                                         :tags '(:blue :fresh))))
+    ;; Inclusion folded into the object's contract -> has-item inside
+    ;; has-slots, not a separate (is (member ...)).
+    (assert-that w
+      (has-slots 'myproj:name "Delta"
+                 'myproj:tags (has-item :fresh)))))
+
+(def-test store-widgets-all-positive-size ()
+  "Every widget the store lists has a positive size."
+  (with-clean-store ()
+    (make-test-widget :name "One" :size 1)
+    (make-test-widget :name "Two" :size 2)
+    ;; every-item fails on an empty list, unlike (is (every ...)), so this
+    ;; cannot pass vacuously if the store lists nothing.
+    (assert-that (myproj:store-list *test-store*)
+      (every-item (has-accessors 'myproj:widget-size (has-type '(integer 1)))))))
