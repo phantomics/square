@@ -1,5 +1,5 @@
 ---
-id:            SQUARE-DRAFT-authoring-assistance
+id:            SQUARE-0002
 title:         Square Authoring-Assistance Layer
 genre:         Plan
 scope:         program
@@ -17,16 +17,16 @@ provenance:
 relates-to:
   - SQUARE-0001
 decisions:
-  - SQUARE-DRAFT-authoring-assistance-D1
-  - SQUARE-DRAFT-authoring-assistance-D2
-  - SQUARE-DRAFT-authoring-assistance-D3
-  - SQUARE-DRAFT-authoring-assistance-D4
-  - SQUARE-DRAFT-authoring-assistance-D5
+  - SQUARE-D1
+  - SQUARE-D2
+  - SQUARE-D3
+  - SQUARE-D4
+  - SQUARE-D5
 open-questions:
-  - SQUARE-DRAFT-authoring-assistance-O1
-  - SQUARE-DRAFT-authoring-assistance-O2
-  - SQUARE-DRAFT-authoring-assistance-O3
-  - SQUARE-DRAFT-authoring-assistance-O4
+  - SQUARE-O1
+  - SQUARE-O2
+  - SQUARE-O3
+  - SQUARE-O4
 ---
 
 # Square Authoring-Assistance Layer: Development Plan
@@ -76,7 +76,7 @@ isolation, and reading a FiveAM failure report.
 
 ## Settled Decisions
 
-### SQUARE-DRAFT-authoring-assistance-D1 — Exactly three skills, split by shape
+### SQUARE-D1 — Exactly three skills, split by shape
 
 **Status:** Implemented
 **Context:** The layer must serve authoring, review, and execution. These have
@@ -93,7 +93,7 @@ not a federated document corpus, so corpus-wide id resolution has no analogue). 
 *tool*, not an LLM skill; it is tracked here as future work, not shipped as a
 skill dir).
 
-### SQUARE-DRAFT-authoring-assistance-D2 — Advisory-only until square-lint exists
+### SQUARE-D2 — Advisory-only until square-lint exists
 
 **Status:** Implemented
 **Context:** The mechanical half of the §15 checklist (package exports, suite
@@ -110,7 +110,7 @@ near-term value that needs no deterministic backstop). Reimplement mechanical
 validation inside the skills (rejected: duplicates the §18 authority and invites
 drift).
 
-### SQUARE-DRAFT-authoring-assistance-D3 — Five-file shared reference bundle
+### SQUARE-D3 — Five-file shared reference bundle
 
 **Status:** Implemented
 **Context:** All three skills need the same extracted slices of `Spec.Square.md`
@@ -127,7 +127,7 @@ to what the skills actually query separately). Mirror Compass's four-file split
 exactly (rejected: §10's Lisp-specific surface is substantial and distinct
 enough to warrant its own file).
 
-### SQUARE-DRAFT-authoring-assistance-D4 — Templates are real Lisp source
+### SQUARE-D4 — Templates are real Lisp source
 
 **Status:** Implemented
 **Context:** Unlike Compass, whose templates are prose section-skeletons for
@@ -140,7 +140,7 @@ name, rather than emitting skeletons from prose.
 **Alternatives:** Prose skeletons like Compass's (rejected: Square's output is
 uniform Lisp, so concrete copyable source is both simpler and more faithful).
 
-### SQUARE-DRAFT-authoring-assistance-D5 — Harness discovery via global registration + per-project AGENTS.md
+### SQUARE-D5 — Harness discovery via global registration + per-project AGENTS.md
 
 **Status:** Implemented
 **Context:** OpenCode discovers skills only within the current git worktree
@@ -191,9 +191,9 @@ OpenCode is the reference envelope (`skills/*/SKILL.md` with OpenCode
 front-matter, registered via `opencode.json` `skills.paths`). Other harnesses
 re-envelope the same core and shared reference bundle; only front-matter keys,
 file layout, and the discovery mechanism change. The propose-vs-dispose
-invariant (SQUARE-DRAFT-authoring-assistance-D2) holds across every harness.
+invariant (SQUARE-D2) holds across every harness.
 
-**Discovery and activation across project repos (SQUARE-DRAFT-authoring-assistance-D5).** Because skills are
+**Discovery and activation across project repos (SQUARE-D5).** Because skills are
 discovered only within the current worktree or via `skills.paths`, cross-project
 availability comes from **global registration** in
 `~/.config/opencode/opencode.json` (absolute `skills.paths` to `square/skills`
@@ -204,30 +204,30 @@ self-contained and concatenate.
 
 ## Open Questions
 
-### SQUARE-DRAFT-authoring-assistance-O1 — Minimum square-lint mechanical checklist
+### SQUARE-O1 — Minimum square-lint mechanical checklist
 
 Which subset of the §15 checklist should the first `square-lint` (§18) enforce
 deterministically — package exports, suite descriptions present, docstrings
 present, no bare-`sleep`, no homegrown macros — and where is the boundary with
 `square-review`'s judgment-level checks?
 
-### SQUARE-DRAFT-authoring-assistance-O2 — Federation-wide shared fixtures
+### SQUARE-O2 — Federation-wide shared fixtures
 
 §18 anticipates lifting recurring `make-test-*` factories and `with-clean-*`
 fixtures into a shared test-support system across a federation. How should
 `square-author` discover and draw on such a system when it exists, rather than
 duplicating factories per project?
 
-### SQUARE-DRAFT-authoring-assistance-O3 — Provenance for LLM-authored tests
+### SQUARE-O3 — Provenance for LLM-authored tests
 
 When a skill authors or revises test files, what attribution should be recorded,
 and where — a comment in the test file, a Compass `Log`'s provenance (§17), or
 convention only? Test files are Lisp source, not Compass documents with a
 front-matter `provenance:` slot.
 
-### SQUARE-DRAFT-authoring-assistance-O4 — Portable reference targets for distribution
+### SQUARE-O4 — Portable reference targets for distribution
 
-Global registration (SQUARE-DRAFT-authoring-assistance-D5) uses absolute local paths, and the
+Global registration (SQUARE-D5) uses absolute local paths, and the
 `AGENTS.snippet.md` `@Spec.Square.md` reference assumes the standard is reachable on
 disk — neither is portable across machines or teammates. Should distribution move
 to `skills.urls` / a `.well-known/skills/` endpoint, a git submodule, or a
@@ -247,21 +247,21 @@ per-machine absolute paths?
 
 1. **Registration + tracking (now).** `opencode.json`; this Plan.
 2. **Shared reference bundle (now).** `skills/reference/` extracted from the
-   standard (SQUARE-DRAFT-authoring-assistance-D3).
+   standard (SQUARE-D3).
 3. **Suite templates (now).** The four Lisp templates in `../templates/`
-   (SQUARE-DRAFT-authoring-assistance-D4).
-4. **Author / review / run skills (now).** Full `SKILL.md` for each (SQUARE-DRAFT-authoring-assistance-D1).
+   (SQUARE-D4).
+4. **Author / review / run skills (now).** Full `SKILL.md` for each (SQUARE-D1).
 5. **Harness discovery + activation (now).** Global `skills.paths` registration
-   and the composable `templates/AGENTS.snippet.md` fragment (SQUARE-DRAFT-authoring-assistance-D5).
+   and the composable `templates/AGENTS.snippet.md` fragment (SQUARE-D5).
 6. **square-lint (future).** Build the deterministic validator (§18); wire each
-   skill to call it instead of best-effort mechanical checking (SQUARE-DRAFT-authoring-assistance-D2).
-7. **Portable distribution (future).** Resolve SQUARE-DRAFT-authoring-assistance-O4 — `skills.urls` /
+   skill to call it instead of best-effort mechanical checking (SQUARE-D2).
+7. **Portable distribution (future).** Resolve SQUARE-O4 — `skills.urls` /
    `.well-known` / submodule so the federation shares one canonical source.
-8. **Shared fixture library (future).** Resolve SQUARE-DRAFT-authoring-assistance-O2 (§18).
+8. **Shared fixture library (future).** Resolve SQUARE-O2 (§18).
 9. **Cross-harness adapters (future).** Re-envelope the neutral core for other
    agent harnesses.
 
 ## Outstanding Work
 
-- Resolve SQUARE-DRAFT-authoring-assistance-O1 through -O4.
-- Build `square-lint` and integrate it per SQUARE-DRAFT-authoring-assistance-D2.
+- Resolve SQUARE-O1 through -O4.
+- Build `square-lint` and integrate it per SQUARE-D2.
