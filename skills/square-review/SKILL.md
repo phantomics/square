@@ -7,8 +7,25 @@ description: Review a Common Lisp test suite for Square conformance — the judg
 
 Review skill for the **Square** testing standard. It performs the
 judgment-level conformance review of `../../Square.md` §15 — the parts that
-require reading intent, not just syntax. Section references (§N) point into
+require reading intent, not just syntax. It is tracked as
+`../../doc/Plan.AuthoringAssistance.md`. Section references (§N) point into
 `Square.md`.
+
+## Reference material
+
+Read from the shared bundle to ground the review in the standard:
+
+- `../reference/conformance.md` — the §15 checklist, the §14 inconsistency
+  resolutions, the non-conforming patterns to flag, the ASDF `test-op` contract
+  (§11, §14, §15).
+- `../reference/stack.md` — the `is`-vs-`assert-that` rule and matcher
+  vocabulary (the yardstick for assertion appropriateness; §3, §9).
+- `../reference/fixtures.md` — the isolation forms and testing ladder (for
+  judging isolation correctness; §7, §13).
+- `../reference/layout.md` — layout, package, suite hierarchy, naming (§4, §5,
+  §6, §12).
+- `../reference/lisp-surface.md` — the CL-specific idioms, for judging whether a
+  macro/condition/CLOS test is testing the right surface (§10).
 
 ## When to use
 

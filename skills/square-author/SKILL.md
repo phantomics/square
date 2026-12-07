@@ -8,7 +8,26 @@ description: Scaffold and write Square-conforming Common Lisp tests. Use when cr
 Authoring skill for the **Square** testing standard (Software QUality
 Assurance Regimen & Ethos). It scaffolds new test systems and writes
 conforming tests. Read `../../Square.md` for the full standard; this skill is
-the operational procedure. Section references below (§N) point into `Square.md`.
+the operational procedure, tracked as `../../doc/Plan.AuthoringAssistance.md`.
+Section references below (§N) point into `Square.md`.
+
+## Reference material
+
+Read these from the shared bundle as needed; do not re-derive rules from the
+full standard on every invocation:
+
+- `../reference/stack.md` — the two-library stack, FiveAM operators, cl-hamcrest
+  matchers, the `is`-vs-`assert-that` rule, assertion idioms (§3, §9).
+- `../reference/layout.md` — project layout, the test package, suite hierarchy,
+  naming conventions (§4, §5, §6, §12).
+- `../reference/fixtures.md` — isolation and the fixture forms; the testing
+  ladder (§7, §13).
+- `../reference/lisp-surface.md` — idioms for macros, conditions/restarts,
+  CLOS/MOP, reader/printer round-trips, packages, mgl-pax (§10).
+- `../reference/conformance.md` — runner shape, ASDF `test-op` contract, the
+  conformance checklist, non-conforming patterns (§11, §14, §15).
+
+The copyable source templates live in `../../templates/`.
 
 ## When to use
 
@@ -49,7 +68,15 @@ the operational procedure. Section references below (§N) point into `Square.md`
    `test-*`, and keep the `test-op` → `run-all-tests` perform. Add
    `:in-order-to ((asdf:test-op (asdf:test-op #:<test-system>)))` to the main
    system.
-6. Verify it loads and runs with the `square-run` skill.
+6. **Offer the AGENTS snippet.** Offer to install `../../templates/AGENTS.snippet.md`
+   (the Square testing block) into the project's root `AGENTS.md`, so a fresh
+   OpenCode session routes test work to the `square-*` skills. If the project has
+   no `AGENTS.md`, create it from the snippet; if one exists, **append** the
+   Square section rather than overwriting. Fill the project-specific facts
+   (namespace, test dir, test-system form, run command). If the project also uses
+   Compass, `compass-author` installs the matching documentation block; the two
+   sections concatenate in one `AGENTS.md`.
+7. Verify it loads and runs with the `square-run` skill.
 
 ### B. Adding a subsystem test file
 

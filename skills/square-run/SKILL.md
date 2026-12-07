@@ -6,8 +6,19 @@ description: Load, run, and triage a Square-conforming Common Lisp test suite. U
 # square-run
 
 Execution and triage skill for the **Square** testing standard. It runs a
-suite and makes sense of the result. Section references (§N) point into
+suite and makes sense of the result. It is tracked as
+`../../doc/Plan.AuthoringAssistance.md`. Section references (§N) point into
 `../../Square.md`.
+
+## Reference material
+
+Read from the shared bundle as needed:
+
+- `../reference/conformance.md` — the runner shape and ASDF `test-op` contract,
+  how to read the FiveAM report, and the non-conforming patterns that surface as
+  failures (§11, §14).
+- `../reference/fixtures.md` — the isolation forms and polling helpers, for
+  triaging order-dependence and hang/timeout failures (§7).
 
 ## When to use
 

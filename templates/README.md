@@ -19,6 +19,11 @@ The four templates and the §-references that govern them:
 - `project-tests.asd` — the separate test system: dependencies, serial
   component order, the `test-op` → `run-all-tests` perform, and the
   `:in-order-to` link from the main system (§11).
+- `AGENTS.snippet.md` — a composable AGENTS.md fragment (the Square testing
+  block) a project pastes into its root `AGENTS.md`, so a fresh OpenCode session
+  routes test work to the `square-*` skills. It is self-contained and concatenates
+  with Compass's matching block for projects using both standards. `square-author`
+  offers to install it when bootstrapping a suite.
 
 ## Substitutions
 
