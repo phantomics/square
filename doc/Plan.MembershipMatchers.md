@@ -96,7 +96,7 @@ documentation, and a 0.6.0 ChangeLog entry in `03b47a9`.
 
 ### SQUARE-D6 — Bless has-item, has-items, and every-item
 
-**Status:** Proposed
+**Status:** Accepted
 **Context:** The forces above. The owner has decided that Square takes the
 three matchers, and that they are blessed before SEED-0019 step 6 so Seed's
 suites are converted once.
@@ -128,7 +128,7 @@ covers it, and the vocabulary grows only by need, §15).
 
 ### SQUARE-D7 — The phantomics fork provides the vocabulary
 
-**Status:** Proposed
+**Status:** Accepted
 **Context:** The Quicklisp release, `cl-hamcrest-20230214-git`, lacks not only
 the three new matchers but also the `hamcrest/fiveam` system, `has-accessors`,
 and `instance-of`, all of which Square's vocabulary and templates already use.
@@ -148,7 +148,7 @@ better route).
 
 ### SQUARE-D8 — Square states a version; this is 0.2.0
 
-**Status:** Proposed
+**Status:** Accepted
 **Context:** Square §15 says the standard carries a semantic version and that a
 newly blessed matcher is a minor change, but `Spec.Square.md` stated no version.
 **Decision:** `Spec.Square.md` becomes a Compass `Spec` whose front-matter carries
